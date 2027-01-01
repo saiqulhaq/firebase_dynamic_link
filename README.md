@@ -1,10 +1,14 @@
-[![Maintainability](https://api.codeclimate.com/v1/badges/0e2629515335c72ef80d/maintainability)](https://codeclimate.com/github/saiqulhaq/firebase_dynamic_link/maintainability)
 [![Audit](https://github.com/saiqulhaq/firebase_dynamic_link/actions/workflows/audit.yml/badge.svg)](https://github.com/saiqulhaq/firebase_dynamic_link/actions/workflows/audit.yml)
 [![Test](https://github.com/saiqulhaq/firebase_dynamic_link/actions/workflows/test.yml/badge.svg)](https://github.com/saiqulhaq/firebase_dynamic_link/actions/workflows/test.yml)
-[![Test Coverage](https://api.codeclimate.com/v1/badges/0e2629515335c72ef80d/test_coverage)](https://codeclimate.com/github/saiqulhaq/firebase_dynamic_link/test_coverage)
 
-Firebase Dynamic Link is a tool to create a deep link of your webpage. It can be a tool to create a short link like Bit.ly too
+> [!WARNING]
+> **Firebase Dynamic Links shuts down on January 11, 2027.** After that date this gem can't create links, and your
+> existing links return a 404 ([Google's FAQ](https://firebase.google.com/support/dynamic-links-faq)).
+> **Export your links before then.** See [Migrating](#migrating).
 
+A Ruby client for creating short links and deep links with Firebase Dynamic Links.
+
+- [Migrating](#migrating)
 - [Setup](#setup)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -18,6 +22,22 @@ Firebase Dynamic Link is a tool to create a deep link of your webpage. It can be
 - [License](#license)
 - [Code of Conduct](#code-of-conduct)
 
+
+## Migrating
+
+1. **Export your links now.** Follow [Google's export guide](https://firebase.google.com/support/guides/export-dynamic-links).
+   You need to be an owner of the Firebase project, and the export can take up to a day.
+2. **Choose a replacement:**
+   - **You only need short links that redirect:** [dynamic_links](https://github.com/saiqulhaq/dynamic_links) is a
+     self-hosted Rails app by the same author. Its [migration guide](https://github.com/saiqulhaq/dynamic_links/blob/main/docs/migrating-from-firebase.md)
+     covers importing your export.
+   - **You need links that open your app or an app store:** use
+     [App Links](https://developer.android.com/training/app-links) and
+     [Universal Links](https://developer.apple.com/ios/universal-links/), or a provider listed in Google's FAQ.
+3. **Replace your `page.link` URLs.** Google owns that domain, so those links can't be moved. Links on your own custom
+   domain can keep working if your new service supports the same paths.
+4. **Remove this gem** and replace your `FirebaseDynamicLink::Client` calls. After the shutdown, Google's API will
+   return 400 or 403 errors.
 
 ## Setup
 
